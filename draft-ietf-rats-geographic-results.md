@@ -31,6 +31,11 @@ author:
   org: The Capital Index LLC
   email: nikolaichuk.s.f@gmail.com
 
+- ins: R. Krishnan
+  name: Ram Krishnan
+  org: JPMorgan Chase & Co.
+  email: ramkri123@gmail.com
+
 normative:
   RFC9711:
   I-D.ietf-rats-ear:
