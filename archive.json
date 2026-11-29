@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-22T05:58:25.635482+00:00",
+  "timestamp": "2026-11-29T06:41:04.449009+00:00",
   "repo": "ietf-rats-wg/geographicresult",
   "labels": [
     {
@@ -794,20 +794,62 @@
       "id": "PR_kwDOPwVOic8AAAABQkWfuA",
       "title": "Add Google Cloud endorsement zone-membership example",
       "url": "https://github.com/ietf-rats-wg/geographicresult/pull/21",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "ramkri123",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "Add a worked example combining captured Google Cloud vTPM EK certificate observations with a synthetic operator-defined zone policy.\n\nThe example:\n- Shows basis: endorsement and a zone-membership claim with the SHA-256 digest of the exact definition bytes.\n- Explains certificate trust, target association, and live-peer freshness requirements.\n- Describes disclosure limits, including inference from a known single-zone definition, and references the existing privacy discussion.\n- Shows rejection when the zone ID matches but the definition digest differs.\n\nValidation: patch application, whitespace, CBOR encoding, SHA-256 digest, and the published draft's CDDL checked.",
       "createdAt": "2026-11-20T02:48:54Z",
-      "updatedAt": "2026-11-20T02:48:54Z",
+      "updatedAt": "2026-11-29T00:23:09Z",
       "baseRepository": "ietf-rats-wg/geographicresult",
       "baseRefName": "main",
       "baseRefOid": "e1d268376c5ebbeedbe1a0566d62f09fdbe45565",
       "headRepository": "ietf-rats-wg/geographicresult",
       "headRefName": "google-zone-example",
       "headRefOid": "1d8bb293aa11683f652b94fc1da6fb0f181ff4fb",
+      "closedAt": "2026-11-29T00:23:09Z",
+      "mergedAt": "2026-11-29T00:23:09Z",
+      "mergedBy": "mcr",
+      "mergeCommit": {
+        "oid": "fdbded103cf37c0f06d7a02b6752615213d98c59"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOPwVOic8AAAABa6FRBA",
+          "commit": {
+            "abbreviatedOid": "1d8bb29"
+          },
+          "author": "mcr",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-11-29T00:22:55Z",
+          "updatedAt": "2026-11-29T00:22:55Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 22,
+      "id": "PR_kwDOPwVOic8AAAABSqUNag",
+      "title": "Add Ram Krishnan as co-author",
+      "url": "https://github.com/ietf-rats-wg/geographicresult/pull/22",
+      "state": "OPEN",
+      "author": "ramkri123",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Add Ram Krishnan as co-author",
+      "createdAt": "2026-11-29T03:47:41Z",
+      "updatedAt": "2026-11-29T03:47:41Z",
+      "baseRepository": "ietf-rats-wg/geographicresult",
+      "baseRefName": "main",
+      "baseRefOid": "fdbded103cf37c0f06d7a02b6752615213d98c59",
+      "headRepository": "ietf-rats-wg/geographicresult",
+      "headRefName": "ramkri123-co-author",
+      "headRefOid": "db099f01b9ebc26003f9be07ff1646966efbe648",
       "closedAt": null,
       "mergedAt": null,
       "mergedBy": null,
