@@ -23,13 +23,13 @@ In addition, one mechanism of directly creating a geographic result in the form 
 <!-- Generator version information:
   xml2rfc 3.35.0
     Python 3.14.10
-    ConfigArgParse 1.9.0
+    ConfigArgParse 1.10.1
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
     lxml 6.1.1
     natsort 8.4.0
-    platformdirs 4.14.3
+    platformdirs 4.14.7
     pycountry 24.6.1
     PyYAML 6.0.3
     requests 2.33.1
@@ -1053,7 +1053,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Richardson &amp; Nikolaichuk</td>
-<td class="center">Expires 20 May 2027</td>
+<td class="center">Expires 2 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1066,12 +1066,12 @@ svg {
 <dd class="internet-draft">draft-ietf-rats-geographic-results-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-11-16" class="published">16 November 2026</time>
+<time datetime="2026-11-29" class="published">29 November 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-05-20">20 May 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-02">2 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1129,7 +1129,7 @@ In addition, one mechanism of directly creating a geographic result in the form 
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 20 May 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 2 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1227,7 +1227,10 @@ In addition, one mechanism of directly creating a geographic result in the form 
                 <p id="section-toc.1-1.8.2.2.1"><a href="#appendix-A.2" class="auto internal xref">A.2</a>.  <a href="#name-google-cloud-europe-west4-b" class="internal xref">Google Cloud, europe-west4 (basis: attestation-result)</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.3">
-                <p id="section-toc.1-1.8.2.3.1"><a href="#appendix-A.3" class="auto internal xref">A.3</a>.  <a href="#name-a-result-resting-on-another" class="internal xref">A result resting on another result (basis: attestation-result, with basis-ref and an observation window)</a></p>
+                <p id="section-toc.1-1.8.2.3.1"><a href="#appendix-A.3" class="auto internal xref">A.3</a>.  <a href="#name-zone-membership-from-a-goog" class="internal xref">Zone membership from a Google Cloud Endorsement (basis: endorsement)</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.4">
+                <p id="section-toc.1-1.8.2.4.1"><a href="#appendix-A.4" class="auto internal xref">A.4</a>.  <a href="#name-a-result-resting-on-another" class="internal xref">A result resting on another result (basis: attestation-result, with basis-ref and an observation window)</a></p>
 </li>
             </ul>
 </li>
@@ -1854,7 +1857,7 @@ encoded results as Private Use values prior to publication of an RFC.<a href="#s
 <dd class="break"></dd>
 <dt id="I-D.ietf-rats-ear">[I-D.ietf-rats-ear]</dt>
         <dd>
-<span class="refAuthor">Fossati, T.</span>, <span class="refAuthor">Voit, E.</span>, <span class="refAuthor">Trofimov, S.</span>, and <span class="refAuthor">H. Birkholz</span>, <span class="refTitle">"EAT Attestation Results"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-rats-ear-05</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-rats-ear-05">https://datatracker.ietf.org/doc/html/draft-ietf-rats-ear-05</a>&gt;</span>. </dd>
+<span class="refAuthor">Fossati, T.</span>, <span class="refAuthor">Voit, E.</span>, <span class="refAuthor">Trofimov, S.</span>, and <span class="refAuthor">H. Birkholz</span>, <span class="refTitle">"EAT Attestation Results"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-rats-ear-07</span>, <time datetime="2026-11-27" class="refDate">27 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-rats-ear-07">https://datatracker.ietf.org/doc/html/draft-ietf-rats-ear-07</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.ietf-rats-endorsements">[I-D.ietf-rats-endorsements]</dt>
         <dd>
@@ -1889,6 +1892,10 @@ encoded results as Private Use values prior to publication of an RFC.<a href="#s
 <a href="#section-7.2" class="section-number selfRef">7.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
         </h3>
 <dl class="references">
+<dt id="GCP-EK-Captures">[GCP-EK-Captures]</dt>
+        <dd>
+<span class="refAuthor">Nikolaichuk, S.</span>, <span class="refTitle">"Results: Google Cloud Confidential VMs, SEV-SNP (VCEK) and Intel TDX"</span>, <time datetime="2026-09-11" class="refDate">11 September 2026</time>, <span>&lt;<a href="https://github.com/nikolaichuk7/geoar-verifier/blob/1572956f80ee41c41fdc2acafbcb59db5db6e7d5/gcp-cvm/RESULTS.md">https://github.com/nikolaichuk7/geoar-verifier/blob/1572956f80ee41c41fdc2acafbcb59db5db6e7d5/gcp-cvm/RESULTS.md</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="I-D.ietf-seat-use-cases">[I-D.ietf-seat-use-cases]</dt>
         <dd>
 <span class="refAuthor">Mihalcea, I.</span>, <span class="refTitle">"Security Goals and Use Cases for Integrating Remote Attestation with Secure Channel Protocols"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-seat-use-cases-02</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-seat-use-cases-02">https://datatracker.ietf.org/doc/html/draft-ietf-seat-use-cases-02</a>&gt;</span>. </dd>
@@ -1951,8 +1958,10 @@ encoded results as Private Use values prior to publication of an RFC.<a href="#s
       <h2 id="name-worked-examples">
 <a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-worked-examples" class="section-name selfRef">Worked Examples</a>
       </h2>
-<p id="appendix-A-1">The two results below were produced by a minimal Verifier written against the CDDL in this document and run over hardware-signed attestation artifacts captured from a single workload in public clouds.
-Both verify against public roots; both yield <code>jurisdiction-country</code> "NL"; they rest on different classes.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
+<p id="appendix-A-1">A minimal Verifier written against the CDDL in this document produced the
+first two results from attestation artifacts captured in public clouds.
+The input signatures verify against public roots. Both results carry
+<code>jurisdiction-country</code> "NL" and have different basis classes.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
 <div id="microsoft-azure-west-europe-basis-endorsement">
 <section id="appendix-A.1">
         <h3 id="name-microsoft-azure-west-europe">
@@ -2041,13 +2050,71 @@ Across the 26 artifacts of the capture (twelve AWS Nitro documents, ten SEV-SNP 
 The Verifier emitted a geographic result for the 19 artifacts that carried any locational input and none for the seven SEV-SNP reports that carried none at all; all 19 results validate.<a href="#appendix-A.2-6" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="a-result-resting-on-another-result-basis-attestation-result-with-basis-ref-and-an-observation-window">
+<div id="zone-membership-from-a-google-cloud-endorsement-basis-endorsement">
 <section id="appendix-A.3">
-        <h3 id="name-a-result-resting-on-another">
-<a href="#appendix-A.3" class="section-number selfRef">A.3. </a><a href="#name-a-result-resting-on-another" class="section-name selfRef">A result resting on another result (basis: attestation-result, with basis-ref and an observation window)</a>
+        <h3 id="name-zone-membership-from-a-goog">
+<a href="#appendix-A.3" class="section-number selfRef">A.3. </a><a href="#name-zone-membership-from-a-goog" class="section-name selfRef">Zone membership from a Google Cloud Endorsement (basis: endorsement)</a>
         </h3>
-<p id="appendix-A.3-1">A Verifier consumed a geographic result that another Verifier had derived from a device-signed trajectory (sixty-four H3 cells collected fifteen minutes apart; the set was supplied by the author of draft-ayerbe-trip-protocol and is labelled synthetic), and emitted its own:<a href="#appendix-A.3-1" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="appendix-A.3-2">
+<p id="appendix-A.3-1">This illustrative result combines the certificate observations in
+<span>[<a href="#GCP-EK-Captures" class="cite xref">GCP-EK-Captures</a>]</span> with a synthetic operator policy. In the captured
+Shielded VM vTPM Endorsement Key (EK) certificates, an extension covered by
+Google's certificate signature contains the Compute Engine zone and
+identifiers for the project and VM. Assume that the Verifier has validated
+the certificate chain to a trusted Google root and established the
+certified vTPM's association with the Target Environment. For a decision
+about a live peer, the freshness and endpoint-association requirements in
+<a href="#relayed-results" class="auto internal xref">Section 5.3</a> also apply. The Verifier treats <code>europe-west4-a</code> as
+Google's placement assertion and records <code>basis</code> as <code>endorsement</code>.<a href="#appendix-A.3-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.3-2">For this example, the operator assigns <code>approved-compute</code> in a namespace
+agreed with the Verifier and Relying Party. The zone definition is a set
+of allowed Compute Engine zones. Its current definition consists of the
+UTF-8 bytes of <code>["europe-west4-a"]</code>, with no trailing newline. The Verifier
+checks that the asserted zone is in this set and includes the SHA-256
+digest of those bytes in the geographic claims of its signed EAR.<a href="#appendix-A.3-2" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="appendix-A.3-3">
+<pre>
+{
+  / grc.basis /           14: 1,  / endorsement /
+  / grc.zone-membership / 19: [
+    "approved-compute",
+    h'c5368407df51ca9f49bbe1f56e980868
+      44d53fd2a2ef85f5bf40e22c9bb6ca0d'
+  ]
+}
+</pre><a href="#appendix-A.3-3" class="pilcrow">¶</a>
+</div>
+<p id="appendix-A.3-4">Encoded geographic claims (56 bytes):<a href="#appendix-A.3-4" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="appendix-A.3-5">
+<pre>
+a20e01138270617070726f7665642d636f6d707574655820c5368407df51ca
+9f49bbe1f56e98086844d53fd2a2ef85f5bf40e22c9bb6ca0d
+</pre><a href="#appendix-A.3-5" class="pilcrow">¶</a>
+</div>
+<p id="appendix-A.3-6">The illustrated map omits the raw provider zone label, project and instance
+identifiers, and certificate. A Relying Party that knows this single-zone
+definition can infer the provider zone from the membership claim. See
+<a href="#confidentiality-threats" class="auto internal xref">Section 5.1</a> for a method that also keeps precise
+coordinates from the Verifier.<a href="#appendix-A.3-6" class="pilcrow">¶</a></p>
+<p id="appendix-A.3-7">The Relying Party checks the zone ID and digest against its current policy.
+The example result meets this check. Suppose an earlier definition under
+the same ID used the following UTF-8 bytes, also with no trailing newline.<a href="#appendix-A.3-7" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="appendix-A.3-8">
+<pre>
+["europe-west4-a","europe-west4-b"]
+</pre><a href="#appendix-A.3-8" class="pilcrow">¶</a>
+</div>
+<p id="appendix-A.3-9">Even if an EAR for that definition passes the signature, freshness, and
+subject checks and carries the expected zone ID, it fails the
+zone-membership policy check because the digest differs.<a href="#appendix-A.3-9" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="a-result-resting-on-another-result-basis-attestation-result-with-basis-ref-and-an-observation-window">
+<section id="appendix-A.4">
+        <h3 id="name-a-result-resting-on-another">
+<a href="#appendix-A.4" class="section-number selfRef">A.4. </a><a href="#name-a-result-resting-on-another" class="section-name selfRef">A result resting on another result (basis: attestation-result, with basis-ref and an observation window)</a>
+        </h3>
+<p id="appendix-A.4-1">A Verifier consumed a geographic result that another Verifier had derived from a device-signed trajectory (sixty-four H3 cells collected fifteen minutes apart; the set was supplied by the author of draft-ayerbe-trip-protocol and is labelled synthetic), and emitted its own:<a href="#appendix-A.4-1" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="appendix-A.4-2">
 <pre>
 {
   / grc.jurisdiction-country / 0: "NL",
@@ -2057,20 +2124,20 @@ The Verifier emitted a geographic result for the 19 artifacts that carried any l
   / grc.observed-from /       17: 1(1767226500),
   / grc.observed-until /      18: 1(1767283200)
 }
-</pre><a href="#appendix-A.3-2" class="pilcrow">¶</a>
+</pre><a href="#appendix-A.4-2" class="pilcrow">¶</a>
 </div>
-<p id="appendix-A.3-3">Encoded (57 bytes):<a href="#appendix-A.3-3" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="appendix-A.3-4">
+<p id="appendix-A.4-3">Encoded (57 bytes):<a href="#appendix-A.4-3" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="appendix-A.4-4">
 <pre>
 a600624e4c0d502bfa42bce6e45c2ab556b6a0862d11f70e0210509c413213
 e4ad5396b1413d7e1c37c4f611c11a6955bc8412c11a69569a00
-</pre><a href="#appendix-A.3-4" class="pilcrow">¶</a>
+</pre><a href="#appendix-A.4-4" class="pilcrow">¶</a>
 </div>
-<p id="appendix-A.3-5"><a href="#fig-chain" class="auto internal xref">Figure 4</a> shows the two Verifiers and what each result carries.<a href="#appendix-A.3-5" class="pilcrow">¶</a></p>
+<p id="appendix-A.4-5"><a href="#fig-chain" class="auto internal xref">Figure 4</a> shows the two Verifiers and what each result carries.<a href="#appendix-A.4-5" class="pilcrow">¶</a></p>
 <span id="name-a-result-that-rests-on-anot"></span><div id="fig-chain">
 <figure id="figure-4">
-          <div id="appendix-A.3-6.1">
-            <div class="alignLeft art-svg artwork" id="appendix-A.3-6.1.1">
+          <div id="appendix-A.4-6.1">
+            <div class="alignLeft art-svg artwork" id="appendix-A.4-6.1.1">
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" height="352" width="528" viewBox="0 0 528 352" class="diagram" text-anchor="middle" font-family="monospace" font-size="13px" stroke-linecap="round">
                 <path d="M 8,32 L 8,64" fill="none" stroke="black"></path>
                 <path d="M 96,32 L 96,64" fill="none" stroke="black"></path>
@@ -2128,16 +2195,16 @@ e4ad5396b1413d7e1c37c4f611c11a6955bc8412c11a69569a00
                   <text x="256" y="324">Relying</text>
                   <text x="312" y="324">Party</text>
                 </g>
-              </svg><a href="#appendix-A.3-6.1.1" class="pilcrow">¶</a>
+              </svg><a href="#appendix-A.4-6.1.1" class="pilcrow">¶</a>
 </div>
 </div>
 <figcaption><a href="#figure-4" class="selfRef">Figure 4</a>:
 <a href="#name-a-result-that-rests-on-anot" class="selfRef">A result that rests on another result</a>
           </figcaption></figure>
 </div>
-<p id="appendix-A.3-7"><code>basis-ref</code> is the <code>claim-uuid</code> of the first Verifier's result, which carried <code>basis</code> 0 (evidence) and the same jurisdiction; <code>observed-from</code> and <code>observed-until</code> are the first and last collection times of the trajectory, carried forward unchanged.
+<p id="appendix-A.4-7"><code>basis-ref</code> is the <code>claim-uuid</code> of the first Verifier's result, which carried <code>basis</code> 0 (evidence) and the same jurisdiction; <code>observed-from</code> and <code>observed-until</code> are the first and last collection times of the trajectory, carried forward unchanged.
 A Relying Party whose policy accepts only results that bottom out in Evidence or an Endorsement follows <code>basis-ref</code> and accepts; the same result without <code>basis-ref</code> is rejected by that policy and accepted by a policy that trusts the signing Verifier.
-The Verifier chain that produced these bytes, with the signed EARs in diagnostic notation, is published separately by one of the authors.<a href="#appendix-A.3-7" class="pilcrow">¶</a></p>
+The Verifier chain that produced these bytes, with the signed EARs in diagnostic notation, is published separately by one of the authors.<a href="#appendix-A.4-7" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
