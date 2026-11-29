@@ -6,6 +6,8 @@ Remote ATtestation ProcedureS                              M. Richardson
 Internet-Draft                                  Sandelman Software Works
 Intended status: Standards Track                          S. Nikolaichuk
 Expires: 2 June 2027                               The Capital Index LLC
+                                                             R. Krishnan
+                                                    JPMorgan Chase & Co.
                                                         29 November 2026
 
 
@@ -1313,3 +1315,8 @@ Authors' Addresses
    Serhii Nikolaichuk
    The Capital Index LLC
    Email: nikolaichuk.s.f@gmail.com
+
+
+   Ram Krishnan
+   JPMorgan Chase & Co.
+   Email: ramkri123@gmail.com
