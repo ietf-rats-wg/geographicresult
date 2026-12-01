@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-29T06:41:04.449009+00:00",
+  "timestamp": "2026-12-01T15:17:02.441562+00:00",
   "repo": "ietf-rats-wg/geographicresult",
   "labels": [
     {
@@ -836,24 +836,26 @@
       "id": "PR_kwDOPwVOic8AAAABSqUNag",
       "title": "Add Ram Krishnan as co-author",
       "url": "https://github.com/ietf-rats-wg/geographicresult/pull/22",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "ramkri123",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "Add Ram Krishnan as co-author",
       "createdAt": "2026-11-29T03:47:41Z",
-      "updatedAt": "2026-11-29T03:47:41Z",
+      "updatedAt": "2026-11-29T16:14:20Z",
       "baseRepository": "ietf-rats-wg/geographicresult",
       "baseRefName": "main",
       "baseRefOid": "fdbded103cf37c0f06d7a02b6752615213d98c59",
       "headRepository": "ietf-rats-wg/geographicresult",
       "headRefName": "ramkri123-co-author",
       "headRefOid": "db099f01b9ebc26003f9be07ff1646966efbe648",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-11-29T16:14:20Z",
+      "mergedAt": "2026-11-29T16:14:20Z",
+      "mergedBy": "mcr",
+      "mergeCommit": {
+        "oid": "9e389e55b2d3fd8139178e1f1a34db96ca23ccd5"
+      },
       "comments": [],
       "reviews": []
     }
