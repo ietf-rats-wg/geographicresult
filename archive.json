@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-01T15:17:02.441562+00:00",
+  "timestamp": "2026-12-08T10:29:46.560839+00:00",
   "repo": "ietf-rats-wg/geographicresult",
   "labels": [
     {
@@ -127,6 +127,22 @@
       "body": "\n\nDave Thaler: I think it's worth saying something, at least that the duration of validity may vary from the other case you mention.  \"Your kernel was secure\" can change whenever there is a new CVE.  \"Your device is in a datacenter in Montana\" is valid based on how long it would take to transport it to Canada.Dave Thaler: So your point is that the Appraisal Policy for Attestation Results can take such timeliness into account on a per claim basis, if it needs to.Kathleen Moriarty: Ned and I are discussing putting open mic before the one hour talk tomorrow, then letting the talk run until the end. Henk will likely run until we end, so we won't have open mic. We'll state this in the agenda bash tomorrow.Michael Richardson: Dave Thaler [said](https://github.com/ietf-rats-wg/geographicresult/issues/new#narrow/channel/45-rats/topic/ietf-127/near/240936):\n\nI think it's worth saying something, at least that the duration of validity may vary from the other case you mention.  \"Your kernel was secure\" can change whenever there is a new CVE.  \"Your device is in a datacenter in Montana\" is valid based on how long it would take to transport it to Canada.\n\n. o O ( Should we convert all these WWII cross-border airports to DCs.  https://en.wikipedia.org/wiki/Piney_Pinecreek_Border_Airport )",
       "createdAt": "2026-11-17T00:04:05Z",
       "updatedAt": "2026-11-17T00:04:05Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 23,
+      "id": "I_kwDOPwVOic8AAAABmPhwpg",
+      "title": "Cite the WG V-PEA draft, and clarify observation times and proof-based zone membership",
+      "url": "https://github.com/ietf-rats-wg/geographicresult/issues/23",
+      "state": "OPEN",
+      "author": "ramkri123",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Three small items. The first is editorial. The other two come from Mikhail Sergeev's review of V-PEA -01, tracked on the V-PEA side as ramkri123/ietf-tpm-geofencing-rats#1 and ramkri123/ietf-tpm-geofencing-rats#2.\n\n**1. Reference (editorial).** Sections 1 and 5.1 cite `I-D.lkspa-rats-verifiable-geo-fence`. The RATS WG adopted it as draft-ietf-rats-verifiable-proof-of-environment (-00 and -01 posted on 15 Nov 2026). Proposal: cite `I-D.ietf-rats-verifiable-proof-of-environment`.\n\n**2. `observed-from` and `observed-until` when the time is unknown (Section 4).** The text already says that the EAR's issue time does not convey the observation period. It does not say what a Verifier does when it cannot establish when the observations were made. Example: a V-PEA -01 bundle carries the time the bundle was built, but no time at which the location source observed. Proposal: a Verifier that cannot establish when the observations were made omits both fields; the time Evidence was assembled or signed, the time a proof was generated, and the result's issue time are not observation times; for a single observation, both fields carry its time.\n\n**3. Zone membership from a zero-knowledge proof (Section 5.1).** A proof shows that a committed observation lies in the zone. It does not show which location source made the observation, or when. Proposal: say so, and say that the reported `boundary-digest` is the digest of the zone definition used to verify the proof. This is the Verifier-side counterpart of the Relying Party check in #21 (zone ID matches, digest differs, result rejected).\n\nA PR with proposed text follows. I suggest including these in -02, which will also publish the author update from #22. Happy to reword items 2 and 3, or to drop them if you prefer to handle them differently.",
+      "createdAt": "2026-12-08T02:57:11Z",
+      "updatedAt": "2026-12-08T04:27:31Z",
       "closedAt": null,
       "comments": []
     }
@@ -856,6 +872,64 @@
       "mergeCommit": {
         "oid": "9e389e55b2d3fd8139178e1f1a34db96ca23ccd5"
       },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 24,
+      "id": "PR_kwDOPwVOic8AAAABVBPv5A",
+      "title": "Cite the WG V-PEA draft; clarify observation times and proof-based zone membership",
+      "url": "https://github.com/ietf-rats-wg/geographicresult/pull/24",
+      "state": "OPEN",
+      "author": "ramkri123",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [
+        "mcr",
+        "nikolaichuk7"
+      ],
+      "labels": [],
+      "body": "Fixes #23.\n\n- Sections 1 and 5.1: cite draft-ietf-rats-verifiable-proof-of-environment instead of draft-lkspa-rats-verifiable-geo-fence (editorial).\n- Section 4: a Verifier that cannot establish when the observations were made omits `observed-from` and `observed-until`. Assembly, signing, proof generation and issue times are not observation times. A single observation sets both fields to its time.\n- Section 5.1: the reported `boundary-digest` is the digest of the zone definition used to verify the proof, and a proof alone does not show the source or time of the observation.\n\nOne file: 3 lines changed and 7 added. The build is unchanged: 0 errors, and the same 7 warnings as main (unused [ptp] and [speed] references, wide artwork).\n\nThe matching V-PEA change is ramkri123/ietf-tpm-geofencing-rats#3. Items 2 and 3 are proposals; I can reword them, or split out the editorial change if you would rather merge it alone.",
+      "createdAt": "2026-12-08T04:27:29Z",
+      "updatedAt": "2026-12-08T04:27:42Z",
+      "baseRepository": "ietf-rats-wg/geographicresult",
+      "baseRefName": "main",
+      "baseRefOid": "9e389e55b2d3fd8139178e1f1a34db96ca23ccd5",
+      "headRepository": "ietf-rats-wg/geographicresult",
+      "headRefName": "vpea-wg-reference-and-observation-time",
+      "headRefOid": "5bb1a0592f491ac139287bd62bdb08e6dc95096f",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 25,
+      "id": "PR_kwDOPwVOic8AAAABVBQvRA",
+      "title": "Say who writes a zone definition, and recommend GeoJSON for geographic boundaries",
+      "url": "https://github.com/ietf-rats-wg/geographicresult/pull/25",
+      "state": "OPEN",
+      "author": "ramkri123",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [
+        "mcr",
+        "nikolaichuk7"
+      ],
+      "labels": [],
+      "body": "ixes #15.\n\nA proposed answer to \"Who defines Zone Membership?\", in Section 4.1:\n\n- **Who:** the operator that assigns the `zone-id`, for example an infrastructure provider or the owner of the Relying Party's appraisal policy, also writes the zone definition. The Verifier receives it with its appraisal policy. An Attester that proves membership itself, for example with a zero-knowledge proof, needs it too.\n- **Format:** a geographic boundary SHOULD be a GeoJSON (RFC 7946) Polygon or MultiPolygon, with WGS 84 longitude and latitude in that order. A MultiPolygon covers zones in several parts, such as a country with islands. A placement-based zone lists sets of this document's placement claims, such as a room number and a cabinet number. Other formats can still be agreed out of band.\n- **Same file everywhere:** the digest covers the exact octets, so every party needs the same file. A re-encoding of the same boundary has a different digest.\n\nWith this, one zone file connects V-PEA and this document: its digest is what a Verifier checks a proof against (ramkri123/ietf-tpm-geofencing-rats#3) and what a Relying Party matches in the result. Appendix F.2 of that PR walks through one exchange end to end.\n\nOne file, Section 4.1 only: 1 line changed and 12 added, citing RFC 7946 as an informative reference. It does not overlap #24; the two apply in either order with the same result.",
+      "createdAt": "2026-12-08T04:28:54Z",
+      "updatedAt": "2026-12-08T04:43:48Z",
+      "baseRepository": "ietf-rats-wg/geographicresult",
+      "baseRefName": "main",
+      "baseRefOid": "9e389e55b2d3fd8139178e1f1a34db96ca23ccd5",
+      "headRepository": "ietf-rats-wg/geographicresult",
+      "headRefName": "zone-definition-format",
+      "headRefOid": "184a64c9d818c2716278ceb0411587234dfc45c5",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
       "comments": [],
       "reviews": []
     }
