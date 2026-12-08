@@ -437,13 +437,13 @@ Encoded (25 bytes):
 An AMD SEV-SNP ATTESTATION_REPORT contains no locational field by definition of its ABI.
 The zone came from capture metadata stored next to the report, unsigned.
 The Verifier appraised it on its own authority and records `attestation-result`.
-Because a zone is more specific than a region-scoped hostname, this result also carries a city: the result with less behind it is the more detailed one.
+Because a zone is more specific than a region-scoped hostname, this result also carries a subdivision and a city: the result with less behind it is the more detailed one.
 
 ~~~~
 {::include examples/google-europe-west4.edn}
 ~~~~
 
-Encoded (36 bytes):
+Encoded (43 bytes):
 
 ~~~~
 {::include examples/google-europe-west4.hex}
@@ -454,7 +454,7 @@ Microsoft Azure, West Europe: basis endorsement, 25 bytes
 
 {::include examples/azure-west-europe.pretty}
 
-Google Cloud, europe-west4: basis attestation-result, 36 bytes
+Google Cloud, europe-west4: basis attestation-result, 43 bytes
 
 {::include examples/google-europe-west4.pretty}
 ~~~~

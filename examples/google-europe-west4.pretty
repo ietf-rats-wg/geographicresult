@@ -1,6 +1,8 @@
-a4                                      # map(4)
+a5                                      # map(5)
    00                                   #  key 0 jurisdiction-country
    62 4e4c                              #  text(2) "NL"
+   02                                   #  key 2 subdivision
+   65 4e4c2d4752                        #  text(5) "NL-GR"
    04                                   #  key 4 jurisdiction-city
    69 45656d73686176656e                #  text(9) "Eemshaven"
    0d                                   #  key 13 claim-uuid
