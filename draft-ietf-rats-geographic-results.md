@@ -227,9 +227,10 @@ Which one will be needed is subject to the target usage and the needs of the Rel
 
 The `claim-uuid` field allows this claim/endorsement to be labelled, which can be used in the `near-to-label` attribute of another claim.
 
-The `basis` field names the class of artifact the geographic result rests on, using the three artifact classes of {{RFC9334}}, Section 4.2: the result was computed from Evidence, it was accepted from an Endorsement, or it is an Attestation Result produced by another Verifier.
+The `basis` field names the class of artifact the geographic result rests on, using the three artifact classes of {{RFC9334}}, Section 4.2: the result was computed from Evidence, it was accepted from an Endorsement, or it is the conclusion of a Verifier, an Attestation Result.
 It does not name the method.
 Which sensor, protocol or audit produced a location is a separate question, answered by a provenance value when a standardized method exists; the class can always be populated, a method only sometimes.
+The third class covers two cases: the Verifier consumed the result of another Verifier, or it computed or inferred the location on its own authority, for example from an operator-selected region label.
 A Verifier producing a geographic result SHOULD include `basis`.
 
 When a geographic result is intended to be consumed as an Endorsement by another Verifier, it MUST carry `claim-uuid`.
@@ -239,6 +240,7 @@ Nothing about the method travels on the wire unless it is asked for.
 
 The `basis-ref` field carries the `claim-uuid` of the geographic result this one rests on.
 When `basis` is `attestation-result` and the result consumed carried a `claim-uuid`, the consuming Verifier MUST include `basis-ref`; without it the class is a dead end for an auditor, who can see that the result rests on another Verifier's conclusion but cannot reach it.
+An `attestation-result` without `basis-ref` tells a Relying Party the same thing in both cases: nothing that it can follow stands behind the result, and the signing Verifier alone vouches for it.
 A Relying Party whose appraisal policy accepts only results that bottom out in Evidence or an Endorsement follows `basis-ref` hop by hop; one whose policy trusts the signing Verifier stops at the first result.
 `basis-ref` differs from `near-to`: `near-to` says the result is spatially close to another result, `basis-ref` says the result was derived from it.
 
