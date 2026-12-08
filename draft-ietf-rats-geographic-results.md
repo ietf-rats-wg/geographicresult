@@ -239,7 +239,7 @@ A Relying Party that does not need the distinction stops at the first class it s
 Nothing about the method travels on the wire unless it is asked for.
 
 The `basis-ref` field carries the `claim-uuid` of the geographic result this one rests on.
-When `basis` is `attestation-result` and the result consumed carried a `claim-uuid`, the consuming Verifier MUST include `basis-ref`; without it the class is a dead end for an auditor, who can see that the result rests on another Verifier's conclusion but cannot reach it.
+When `basis` is `attestation-result` and the result consumed carried a `claim-uuid`, the consuming Verifier MUST include `basis-ref`; without it the class is a dead end for an auditor, who can see that the result rests on a Verifier's conclusion but cannot reach it.
 An `attestation-result` without `basis-ref` tells a Relying Party the same thing in both cases: nothing that it can follow stands behind the result, and the signing Verifier alone vouches for it.
 A Relying Party whose appraisal policy accepts only results that bottom out in Evidence or an Endorsement follows `basis-ref` hop by hop; one whose policy trusts the signing Verifier stops at the first result.
 `basis-ref` differs from `near-to`: `near-to` says the result is spatially close to another result, `basis-ref` says the result was derived from it.
@@ -371,7 +371,7 @@ Under AMD SEV-SNP the host may set MaskChipId, in which case CHIP_ID is zero in 
 The two are independent choices of the host and neither is visible in the report except by its effect: a report can carry the per-chip signature with a zero CHIP_ID, and then only a party that learns the chip identity from the host side can obtain the certificate that verifies it, so the certificate is itself a statement by the operator.
 The two key domains also tell a Verifier different things: the shared key is issued by the manufacturer to an enrolled provider and wrapped to each chip ({{SNP-ABI}}, Section 3.7), so a report under it shows which provider's fleet the chip was enrolled in without naming the chip, while the per-chip key names the chip without the provider.
 A zeroed or shared identity is an input to appraisal policy, not an error.
-It means that the Verifier's location conclusion cannot rest on the identity of the chip, and therefore rests on a statement by the provider or on another Verifier's Result; the provenance information in this document exists so that the Relying Party can see which.
+It means that the Verifier's location conclusion cannot rest on the identity of the chip, and therefore rests on a signed statement by the provider or on a Verifier's authority, its own or another's; the provenance information in this document exists so that the Relying Party can see which.
 A Relying Party whose policy requires a per-machine identity SHOULD treat such a Result as resting on the provider.
 
 ## Basis of a Result
