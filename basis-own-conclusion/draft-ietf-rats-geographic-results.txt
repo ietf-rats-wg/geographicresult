@@ -394,9 +394,9 @@ iso-3166-alpha-2-country-code = tstr .size 2
    this one rests on.  When basis is attestation-result and the result
    consumed carried a claim-uuid, the consuming Verifier MUST include
    basis-ref; without it the class is a dead end for an auditor, who can
-   see that the result rests on another Verifier's conclusion but cannot
-   reach it.  An attestation-result without basis-ref tells a Relying
-   Party the same thing in both cases: nothing that it can follow stands
+   see that the result rests on a Verifier's conclusion but cannot reach
+   it.  An attestation-result without basis-ref tells a Relying Party
+   the same thing in both cases: nothing that it can follow stands
    behind the result, and the signing Verifier alone vouches for it.  A
    Relying Party whose appraisal policy accepts only results that bottom
    out in Evidence or an Endorsement follows basis-ref hop by hop; one
@@ -598,11 +598,11 @@ iso-3166-alpha-2-country-code = tstr .size 2
    chip without the provider.  A zeroed or shared identity is an input
    to appraisal policy, not an error.  It means that the Verifier's
    location conclusion cannot rest on the identity of the chip, and
-   therefore rests on a statement by the provider or on another
-   Verifier's Result; the provenance information in this document exists
-   so that the Relying Party can see which.  A Relying Party whose
-   policy requires a per-machine identity SHOULD treat such a Result as
-   resting on the provider.
+   therefore rests on a signed statement by the provider or on a
+   Verifier's authority, its own or another's; the provenance
+   information in this document exists so that the Relying Party can see
+   which.  A Relying Party whose policy requires a per-machine identity
+   SHOULD treat such a Result as resting on the provider.
 
 5.5.  Basis of a Result
 

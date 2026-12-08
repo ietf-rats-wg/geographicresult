@@ -1602,7 +1602,7 @@ The consuming Verifier's own result then names the class of what it consumed (<c
 A Relying Party that does not need the distinction stops at the first class it sees; an auditor follows the uuid.
 Nothing about the method travels on the wire unless it is asked for.<a href="#section-4-5" class="pilcrow">¶</a></p>
 <p id="section-4-6">The <code>basis-ref</code> field carries the <code>claim-uuid</code> of the geographic result this one rests on.
-When <code>basis</code> is <code>attestation-result</code> and the result consumed carried a <code>claim-uuid</code>, the consuming Verifier <span class="bcp14">MUST</span> include <code>basis-ref</code>; without it the class is a dead end for an auditor, who can see that the result rests on another Verifier's conclusion but cannot reach it.
+When <code>basis</code> is <code>attestation-result</code> and the result consumed carried a <code>claim-uuid</code>, the consuming Verifier <span class="bcp14">MUST</span> include <code>basis-ref</code>; without it the class is a dead end for an auditor, who can see that the result rests on a Verifier's conclusion but cannot reach it.
 An <code>attestation-result</code> without <code>basis-ref</code> tells a Relying Party the same thing in both cases: nothing that it can follow stands behind the result, and the signing Verifier alone vouches for it.
 A Relying Party whose appraisal policy accepts only results that bottom out in Evidence or an Endorsement follows <code>basis-ref</code> hop by hop; one whose policy trusts the signing Verifier stops at the first result.
 <code>basis-ref</code> differs from <code>near-to</code>: <code>near-to</code> says the result is spatially close to another result, <code>basis-ref</code> says the result was derived from it.<a href="#section-4-6" class="pilcrow">¶</a></p>
@@ -1786,7 +1786,7 @@ Under AMD SEV-SNP the host may set MaskChipId, in which case CHIP_ID is zero in 
 The two are independent choices of the host and neither is visible in the report except by its effect: a report can carry the per-chip signature with a zero CHIP_ID, and then only a party that learns the chip identity from the host side can obtain the certificate that verifies it, so the certificate is itself a statement by the operator.
 The two key domains also tell a Verifier different things: the shared key is issued by the manufacturer to an enrolled provider and wrapped to each chip (<span>[<a href="#SNP-ABI" class="cite xref">SNP-ABI</a>]</span>, Section 3.7), so a report under it shows which provider's fleet the chip was enrolled in without naming the chip, while the per-chip key names the chip without the provider.
 A zeroed or shared identity is an input to appraisal policy, not an error.
-It means that the Verifier's location conclusion cannot rest on the identity of the chip, and therefore rests on a statement by the provider or on another Verifier's Result; the provenance information in this document exists so that the Relying Party can see which.
+It means that the Verifier's location conclusion cannot rest on the identity of the chip, and therefore rests on a signed statement by the provider or on a Verifier's authority, its own or another's; the provenance information in this document exists so that the Relying Party can see which.
 A Relying Party whose policy requires a per-machine identity <span class="bcp14">SHOULD</span> treat such a Result as resting on the provider.<a href="#section-5.4-1" class="pilcrow">¶</a></p>
 </section>
 </div>
