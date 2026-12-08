@@ -127,7 +127,7 @@ Resolving the question of where certain computations are done can be critical to
 
 ~~~~ aasvg
                    Endorsement about location        Appraisal Policy
-.----------.       (an auditor, Appendix A)          for Attestation
+.----------.       (an auditor, Appendix B)          for Attestation
 | Endorser +--------------------------.              Results
 '----------'                          |                     |
                                       v                     v
