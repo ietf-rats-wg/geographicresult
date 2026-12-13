@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-10T13:54:42.093326+00:00",
+  "timestamp": "2026-12-13T12:42:29.001768+00:00",
   "repo": "ietf-rats-wg/geographicresult",
   "labels": [
     {
@@ -110,7 +110,7 @@
       "labels": [],
       "body": "The text currently says:\n\n````\nA zone can be defined by a geographic\nboundary, such as a polygon, or by a set of physical placements, such as rooms\nor cabinets. The claim can appear alone or alongside the placement and\njurisdiction claims. For example, a Verifier could report membership in an\napproved zone spanning several rooms and also report the cabinet number.\n\nThe `zone-id` is assigned by the operator and interpreted in a namespace known\nto the Verifier and Relying Party.\n````\n\nThis might be too loose/vague. \n",
       "createdAt": "2026-11-14T21:14:43Z",
-      "updatedAt": "2026-11-14T21:14:43Z",
+      "updatedAt": "2026-12-13T01:54:29Z",
       "closedAt": null,
       "comments": []
     },
@@ -140,9 +140,9 @@
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
-      "body": "Three small items. The first is editorial. The other two come from Mikhail Sergeev's review of V-PEA -01, tracked on the V-PEA side as ramkri123/ietf-tpm-geofencing-rats#1 and ramkri123/ietf-tpm-geofencing-rats#2.\n\n**1. Reference (editorial).** Sections 1 and 5.1 cite `I-D.lkspa-rats-verifiable-geo-fence`. The RATS WG adopted it as draft-ietf-rats-verifiable-proof-of-environment (-00 and -01 posted on 15 Nov 2026). Proposal: cite `I-D.ietf-rats-verifiable-proof-of-environment`.\n\n**2. `observed-from` and `observed-until` when the time is unknown (Section 4).** The text already says that the EAR's issue time does not convey the observation period. It does not say what a Verifier does when it cannot establish when the observations were made. Example: a V-PEA -01 bundle carries the time the bundle was built, but no time at which the location source observed. Proposal: a Verifier that cannot establish when the observations were made omits both fields; the time Evidence was assembled or signed, the time a proof was generated, and the result's issue time are not observation times; for a single observation, both fields carry its time.\n\n**3. Zone membership from a zero-knowledge proof (Section 5.1).** A proof shows that a committed observation lies in the zone. It does not show which location source made the observation, or when. Proposal: say so, and say that the reported `boundary-digest` is the digest of the zone definition used to verify the proof. This is the Verifier-side counterpart of the Relying Party check in #21 (zone ID matches, digest differs, result rejected).\n\nA PR with proposed text follows. I suggest including these in -02, which will also publish the author update from #22. Happy to reword items 2 and 3, or to drop them if you prefer to handle them differently.",
+      "body": "Three scoped updates, proposed in #24 and informed by Mikhail Sergeev's V-PEA review and Serhii Nikolaichuk's separation-of-concerns comment.\n\n**1. Reference (editorial).** Replace `I-D.lkspa-rats-verifiable-geo-fence` in Sections 1 and 5.1 with the WG reference `I-D.ietf-rats-verifiable-proof-of-environment`.\n\n**2. Observation times (Section 4).** A Verifier that cannot establish the observation period omits both `observed-from` and `observed-until`. Evidence assembly or signing time, proof-generation time and result-issue time are not substitutes for observation time. For a single observation whose time is established, both fields carry it. Omitting these fields does not waive the appraisal requirements of the applicable Evidence profile or policy.\n\n**3. Appraised zone definition (Section 5.1).** The reported `boundary-digest` identifies the exact zone-definition octets used by the Verifier for appraisal. It does not by itself establish which representation was used by the Attester. Requirements for binding the underlying Evidence to the appraised zone belong in the applicable Evidence profile or appraisal procedure.\n\nThis preserves the result-format scope of Geographic Results. Detailed MNO observation-time, source, device-association and proof-input checks remain in ramkri123/ietf-tpm-geofencing-rats#3. Deployment guidance and implementation mapping are in ramkri123/ietf-tpm-geofencing-rats#7.\n\nRelated #25 clarifies who defines the zone, treats GeoJSON as an informative example, and qualifies which parties need the exact definition octets. The exact-octet digest semantics and Relying Party checks from #21 remain unchanged. JCS publication policy remains a separate discussion.\n\nNo new Claims, CDDL or wire encodings are proposed. This issue remains open pending merge of #24.",
       "createdAt": "2026-12-08T02:57:11Z",
-      "updatedAt": "2026-12-08T04:27:31Z",
+      "updatedAt": "2026-12-13T01:55:36Z",
       "closedAt": null,
       "comments": []
     }
@@ -878,7 +878,7 @@
     {
       "number": 24,
       "id": "PR_kwDOPwVOic8AAAABVBPv5A",
-      "title": "Cite the WG V-PEA draft; clarify observation times and proof-based zone membership",
+      "title": "Cite WG V-PEA; clarify observation times and appraised zone definitions",
       "url": "https://github.com/ietf-rats-wg/geographicresult/pull/24",
       "state": "OPEN",
       "author": "ramkri123",
@@ -888,15 +888,15 @@
         "nikolaichuk7"
       ],
       "labels": [],
-      "body": "Fixes #23.\n\n- Sections 1 and 5.1: cite draft-ietf-rats-verifiable-proof-of-environment instead of draft-lkspa-rats-verifiable-geo-fence (editorial).\n- Section 4: a Verifier that cannot establish when the observations were made omits `observed-from` and `observed-until`. Assembly, signing, proof generation and issue times are not observation times. A single observation sets both fields to its time.\n- Section 5.1: the reported `boundary-digest` is the digest of the zone definition used to verify the proof, and a proof alone does not show the source or time of the observation.\n\nOne file: 3 lines changed and 7 added. The build is unchanged: 0 errors, and the same 7 warnings as main (unused [ptp] and [speed] references, wide artwork).\n\nThe matching V-PEA change is ramkri123/ietf-tpm-geofencing-rats#3. Items 2 and 3 are proposals; I can reword them, or split out the editorial change if you would rather merge it alone.",
+      "body": "Fixes #23.\r\n\r\nUpdate the V-PEA reference and clarify the meaning of observation bounds and the appraised zone definition, while keeping Evidence appraisal mechanisms in the applicable profile or procedure.\r\n\r\n- Sections 1 and 5.1 cite the WG V-PEA draft.\r\n- Section 4 omits both observation bounds when the observation period cannot be established. Assembly, signing, proof-generation and result-issue times are not substitutes for observation time. A single observation with an established time uses that time in both fields.\r\n- Omitting the bounds does not waive the applicable Evidence-profile or appraisal-policy requirements.\r\n- Section 5.1 identifies `boundary-digest` as the digest of the exact zone-definition octets used by the Verifier for appraisal. It does not by itself identify the representation used by the Attester.\r\n- Proof-to-observation, source, device and zone binding requirements remain in the applicable Evidence profile or appraisal procedure. The detailed MNO and proof checks are in ramkri123/ietf-tpm-geofencing-rats#3.\r\n\r\nThis refinement addresses Serhii's separation-of-concerns comment and Mikhail's distinction between the geographic predicate and representation identity. Revised #25 clarifies who defines the zone and removes the assertion that every party needs the same file.\r\n\r\nNo CDDL, wire-format or worked-example changes. The existing Relying Party requirement to match both zone identifier and digest remains.\r\n\r\nValidation: source changes and composition with revised #25 were checked. A complete document build and `make -C examples check` were not run locally for this revision; review the repository's automatic build and example checks before merge.",
       "createdAt": "2026-12-08T04:27:29Z",
-      "updatedAt": "2026-12-08T15:23:56Z",
+      "updatedAt": "2026-12-13T02:03:21Z",
       "baseRepository": "ietf-rats-wg/geographicresult",
       "baseRefName": "main",
       "baseRefOid": "9e389e55b2d3fd8139178e1f1a34db96ca23ccd5",
       "headRepository": "ietf-rats-wg/geographicresult",
       "headRefName": "vpea-wg-reference-and-observation-time",
-      "headRefOid": "5bb1a0592f491ac139287bd62bdb08e6dc95096f",
+      "headRefOid": "dd4127ab6649e6f4865e42bc6a9431ceb4527567",
       "closedAt": null,
       "mergedAt": null,
       "mergedBy": null,
@@ -921,7 +921,7 @@
     {
       "number": 25,
       "id": "PR_kwDOPwVOic8AAAABVBQvRA",
-      "title": "Say who writes a zone definition, and recommend GeoJSON for geographic boundaries",
+      "title": "Clarify zone-definition authority and exact-octet digest semantics",
       "url": "https://github.com/ietf-rats-wg/geographicresult/pull/25",
       "state": "OPEN",
       "author": "ramkri123",
@@ -931,15 +931,15 @@
         "nikolaichuk7"
       ],
       "labels": [],
-      "body": "ixes #15.\n\nA proposed answer to \"Who defines Zone Membership?\", in Section 4.1:\n\n- **Who:** the operator that assigns the `zone-id`, for example an infrastructure provider or the owner of the Relying Party's appraisal policy, also writes the zone definition. The Verifier receives it with its appraisal policy. An Attester that proves membership itself, for example with a zero-knowledge proof, needs it too.\n- **Format:** a geographic boundary SHOULD be a GeoJSON (RFC 7946) Polygon or MultiPolygon, with WGS 84 longitude and latitude in that order. A MultiPolygon covers zones in several parts, such as a country with islands. A placement-based zone lists sets of this document's placement claims, such as a room number and a cabinet number. Other formats can still be agreed out of band.\n- **Same file everywhere:** the digest covers the exact octets, so every party needs the same file. A re-encoding of the same boundary has a different digest.\n\nWith this, one zone file connects V-PEA and this document: its digest is what a Verifier checks a proof against (ramkri123/ietf-tpm-geofencing-rats#3) and what a Relying Party matches in the result. Appendix F.2 of that PR walks through one exchange end to end.\n\nOne file, Section 4.1 only: 1 line changed and 12 added, citing RFC 7946 as an informative reference. It does not overlap #24; the two apply in either order with the same result.",
+      "body": "Fixes #15.\r\n\r\nClarify who supplies an operator-defined zone and what its digest identifies, without prescribing an Evidence appraisal method or a zone-definition format.\r\n\r\n- The operator assigning the `zone-id` writes the definition; the Verifier receives it through its Appraisal Policy for Evidence.\r\n- Geographic boundaries may, for example, use a GeoJSON (RFC 7946) Polygon or MultiPolygon. This is an informative example; formats and encodings remain agreed out of band.\r\n- Parties computing or independently checking `boundary-digest` need the exact appraised definition octets. A Relying Party may compare the reported digest against a trusted expected value without obtaining the complete definition.\r\n- Inputs supplied to an Attester depend on the Evidence profile or appraisal procedure. The result claim does not assert that the Attester used the Verifier's exact file representation.\r\n- The existing exact-octet SHA-256 definition and the Relying Party's requirement to match both identifier and digest remain unchanged.\r\n\r\nThis addresses Serhii's GeoJSON scope comment and Mikhail's geometry-versus-representation distinction, consistently with revised #24 and ramkri123/ietf-tpm-geofencing-rats#3. No JCS requirement is introduced.\r\n\r\nThe `zone-id` remains operator-assigned in an agreed namespace. This answers who defines the zone; Michael's confirmation is still requested on whether it fully resolves #15 or whether identifier standardization needs separate discussion.\r\n\r\nNo CDDL, wire-format or worked-example changes. The GeoJSON reference remains informative.\r\n\r\nValidation: source changes and composition with revised #24 were checked. A complete document build and `make -C examples check` were not run locally for this revision; review the repository's automatic build and example checks before merge.",
       "createdAt": "2026-12-08T04:28:54Z",
-      "updatedAt": "2026-12-08T15:23:57Z",
+      "updatedAt": "2026-12-13T02:03:48Z",
       "baseRepository": "ietf-rats-wg/geographicresult",
       "baseRefName": "main",
       "baseRefOid": "9e389e55b2d3fd8139178e1f1a34db96ca23ccd5",
       "headRepository": "ietf-rats-wg/geographicresult",
       "headRefName": "zone-definition-format",
-      "headRefOid": "184a64c9d818c2716278ceb0411587234dfc45c5",
+      "headRefOid": "bf81c8c58d1f0fd4f55f74a5cf0ba447070e015f",
       "closedAt": null,
       "mergedAt": null,
       "mergedBy": null,
