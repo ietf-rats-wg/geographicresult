@@ -246,7 +246,8 @@ The `observed-from` and `observed-until` fields carry the interval over which th
 A conclusion drawn from Evidence collected over time, such as a trajectory of quantised positions, is a statement about a period rather than an instant, and the EAR's issue time does not convey that period.
 A Verifier deriving a geographic result from longitudinal Evidence SHOULD include both fields; a Verifier consuming such a result and deriving its own from it SHOULD carry them forward unchanged.
 A Verifier that cannot establish when the observations behind a result were made omits both fields: the time at which Evidence was assembled or signed, the time at which a proof over an observation was generated, and the result's issue time are not observation times.
-For a result that rests on a single observation, both fields carry the time of that observation.
+For a result that rests on a single observation whose time is established, both fields carry that time.
+Omission of the observation bounds does not waive the appraisal requirements of the applicable Evidence profile or policy.
 
 Two results carrying identical jurisdiction claims may rest on different classes.
 {{examples}} shows two such results produced by the same Verifier from public cloud attestation artifacts.
@@ -327,14 +328,17 @@ can supply Evidence containing or referencing a zero-knowledge membership
 proof, as in the V-PEA `privacy-technique = "zkp"` mode
 {{?I-D.ietf-rats-verifiable-proof-of-environment}}. The Verifier can appraise the
 proof without collecting the coordinates and report only membership in
-the zone definition used to verify the proof; the reported `boundary-digest`
-is the digest of that zone definition. A proof shows
-that a committed observation lies in the zone. It does not show which
-location source made the observation, or when: the Verifier establishes
-those from Evidence that binds the commitment to an authenticated
-observation. Zone identifiers, boundary
-digests, and accompanying placement claims can still reveal location.
-Verifiers SHOULD disclose only the geographic detail the Relying Party needs.
+the appraised zone.
+
+The reported `boundary-digest` identifies the exact zone-definition octets
+used by the Verifier for appraisal. It does not, by itself, establish which
+representation was used by the Attester. The applicable Evidence profile or
+appraisal procedure defines how the underlying Evidence is bound to the
+appraised zone.
+
+Zone identifiers, boundary digests, and accompanying placement claims can
+still reveal location. Verifiers SHOULD disclose only the geographic detail
+the Relying Party needs.
 
 ## Integrity Threats
 
@@ -808,6 +812,5 @@ Such operators might wish to rethink this policy for devices which will be subje
 
 # Acknowledgments
 {:numbered="false"}
-
 TODO acknowledge.
 
