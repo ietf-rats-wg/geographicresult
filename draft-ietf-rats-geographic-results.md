@@ -300,7 +300,7 @@ approved zone spanning several rooms and also report the cabinet number.
 The `zone-id` is assigned by the operator and interpreted in a namespace known
 to the Verifier and Relying Party. The `boundary-digest` is the SHA-256 digest
 {{FIPS180-4}} of the exact octets of the zone definition used for appraisal.
-The zone definition's format is described below. The digest
+The zone definition's format and encoding are agreed out of band. The digest
 is a byte string in CBOR and unpadded base64url text in JSON. A Relying Party
 using the claim for a policy decision MUST match both the identifier and the
 digest to the expected values in its appraisal policy. Any jurisdiction claim
@@ -308,15 +308,22 @@ requires its own appraisal.
 
 The operator that assigns the `zone-id`, such as an infrastructure provider or
 the owner of the Relying Party's appraisal policy, also writes the zone
-definition. The Verifier receives it as part of its appraisal policy, and an
-Attester that proves membership itself, for example with a zero-knowledge
-proof, needs it too. A zone defined by a geographic boundary SHOULD be a
-GeoJSON {{?RFC7946}} Polygon or MultiPolygon, whose positions are WGS 84
-longitude and latitude, in that order. A zone defined by physical placements
-lists them as sets of the placement claims of this document, such as a room
-number and a cabinet number. Other formats can be agreed out of band. Because
-the digest covers the exact octets, every party needs the same file: a
-re-encoding of the same boundary has a different digest.
+definition. The Verifier receives it as part of its Appraisal Policy for
+Evidence. For example, a geographic boundary can be represented as a
+GeoJSON {{?RFC7946}} Polygon or MultiPolygon. A zone based on physical
+placements can list sets of the placement claims of this document, such as
+a room number and a cabinet number.
+
+Parties that compute or independently verify the `boundary-digest` need the
+exact zone-definition octets used for appraisal. A Relying Party can instead
+compare the reported digest with a trusted expected value in its policy
+without obtaining the complete definition. A different serialization can
+have a different digest even when it describes the same geographic boundary.
+
+The definition or derived inputs supplied to an Attester depend on the
+applicable Evidence profile or appraisal procedure. The `zone-membership`
+claim does not assert that the Attester used the same zone-definition
+octets as the Verifier.
 
 # Security Considerations
 
