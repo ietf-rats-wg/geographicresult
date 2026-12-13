@@ -5,10 +5,10 @@
 Remote ATtestation ProcedureS                              M. Richardson
 Internet-Draft                                  Sandelman Software Works
 Intended status: Standards Track                          S. Nikolaichuk
-Expires: 11 June 2027                              The Capital Index LLC
+Expires: 16 June 2027                              The Capital Index LLC
                                                              R. Krishnan
                                                     JPMorgan Chase & Co.
-                                                         8 December 2026
+                                                        13 December 2026
 
 
                      Geographic Attestation Results
@@ -60,7 +60,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 11 June 2027.
+   This Internet-Draft will expire on 16 June 2027.
 
 Copyright Notice
 
@@ -411,8 +411,10 @@ iso-3166-alpha-2-country-code = tstr .size 2
    were made omits both fields: the time at which Evidence was assembled
    or signed, the time at which a proof over an observation was
    generated, and the result's issue time are not observation times.
-   For a result that rests on a single observation, both fields carry
-   the time of that observation.
+   For a result that rests on a single observation whose time is
+   established, both fields carry that time.  Omission of the
+   observation bounds does not waive the appraisal requirements of the
+   applicable Evidence profile or policy.
 
    Two results carrying identical jurisdiction claims may rest on
    different classes.  Appendix A shows two such results produced by the
@@ -526,15 +528,17 @@ iso-3166-alpha-2-country-code = tstr .size 2
    knowledge membership proof, as in the V-PEA privacy-technique = "zkp"
    mode [I-D.ietf-rats-verifiable-proof-of-environment].  The Verifier
    can appraise the proof without collecting the coordinates and report
-   only membership in the zone definition used to verify the proof; the
-   reported boundary-digest is the digest of that zone definition.  A
-   proof shows that a committed observation lies in the zone.  It does
-   not show which location source made the observation, or when: the
-   Verifier establishes those from Evidence that binds the commitment to
-   an authenticated observation.  Zone identifiers, boundary digests,
-   and accompanying placement claims can still reveal location.
-   Verifiers SHOULD disclose only the geographic detail the Relying
-   Party needs.
+   only membership in the appraised zone.
+
+   The reported boundary-digest identifies the exact zone-definition
+   octets used by the Verifier for appraisal.  It does not, by itself,
+   establish which representation was used by the Attester.  The
+   applicable Evidence profile or appraisal procedure defines how the
+   underlying Evidence is bound to the appraised zone.
+
+   Zone identifiers, boundary digests, and accompanying placement claims
+   can still reveal location.  Verifiers SHOULD disclose only the
+   geographic detail the Relying Party needs.
 
 5.2.  Integrity Threats
 
