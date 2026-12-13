@@ -306,6 +306,25 @@ using the claim for a policy decision MUST match both the identifier and the
 digest to the expected values in its appraisal policy. Any jurisdiction claim
 requires its own appraisal.
 
+The operator that assigns the `zone-id`, such as an infrastructure provider or
+the owner of the Relying Party's appraisal policy, also writes the zone
+definition. The Verifier receives it as part of its Appraisal Policy for
+Evidence. For example, a geographic boundary can be represented as a
+GeoJSON {{?RFC7946}} Polygon or MultiPolygon. A zone based on physical
+placements can list sets of the placement claims of this document, such as
+a room number and a cabinet number.
+
+Parties that compute or independently verify the `boundary-digest` need the
+exact zone-definition octets used for appraisal. A Relying Party can instead
+compare the reported digest with a trusted expected value in its policy
+without obtaining the complete definition. A different serialization can
+have a different digest even when it describes the same geographic boundary.
+
+The definition or derived inputs supplied to an Attester depend on the
+applicable Evidence profile or appraisal procedure. The `zone-membership`
+claim does not assert that the Attester used the same zone-definition
+octets as the Verifier.
+
 # Security Considerations
 
 These considerations do not cover the protocol described in {{presence}}.
