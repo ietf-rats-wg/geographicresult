@@ -5,10 +5,10 @@
 Remote ATtestation ProcedureS                              M. Richardson
 Internet-Draft                                  Sandelman Software Works
 Intended status: Standards Track                          S. Nikolaichuk
-Expires: 11 June 2027                              The Capital Index LLC
+Expires: 16 June 2027                              The Capital Index LLC
                                                              R. Krishnan
                                                     JPMorgan Chase & Co.
-                                                         8 December 2026
+                                                        13 December 2026
 
 
                      Geographic Attestation Results
@@ -60,7 +60,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 11 June 2027.
+   This Internet-Draft will expire on 16 June 2027.
 
 Copyright Notice
 
@@ -488,25 +488,32 @@ iso-3166-alpha-2-country-code = tstr .size 2
    The zone-id is assigned by the operator and interpreted in a
    namespace known to the Verifier and Relying Party.  The boundary-
    digest is the SHA-256 digest [FIPS180-4] of the exact octets of the
-   zone definition used for appraisal.  The zone definition's format is
-   described below.  The digest is a byte string in CBOR and unpadded
-   base64url text in JSON.  A Relying Party using the claim for a policy
-   decision MUST match both the identifier and the digest to the
-   expected values in its appraisal policy.  Any jurisdiction claim
-   requires its own appraisal.
+   zone definition used for appraisal.  The zone definition's format and
+   encoding are agreed out of band.  The digest is a byte string in CBOR
+   and unpadded base64url text in JSON.  A Relying Party using the claim
+   for a policy decision MUST match both the identifier and the digest
+   to the expected values in its appraisal policy.  Any jurisdiction
+   claim requires its own appraisal.
 
    The operator that assigns the zone-id, such as an infrastructure
    provider or the owner of the Relying Party's appraisal policy, also
    writes the zone definition.  The Verifier receives it as part of its
-   appraisal policy, and an Attester that proves membership itself, for
-   example with a zero-knowledge proof, needs it too.  A zone defined by
-   a geographic boundary SHOULD be a GeoJSON [RFC7946] Polygon or
-   MultiPolygon, whose positions are WGS 84 longitude and latitude, in
-   that order.  A zone defined by physical placements lists them as sets
-   of the placement claims of this document, such as a room number and a
-   cabinet number.  Other formats can be agreed out of band.  Because
-   the digest covers the exact octets, every party needs the same file:
-   a re-encoding of the same boundary has a different digest.
+   Appraisal Policy for Evidence.  For example, a geographic boundary
+   can be represented as a GeoJSON [RFC7946] Polygon or MultiPolygon.  A
+   zone based on physical placements can list sets of the placement
+   claims of this document, such as a room number and a cabinet number.
+
+   Parties that compute or independently verify the boundary-digest need
+   the exact zone-definition octets used for appraisal.  A Relying Party
+   can instead compare the reported digest with a trusted expected value
+   in its policy without obtaining the complete definition.  A different
+   serialization can have a different digest even when it describes the
+   same geographic boundary.
+
+   The definition or derived inputs supplied to an Attester depend on
+   the applicable Evidence profile or appraisal procedure.  The zone-
+   membership claim does not assert that the Attester used the same
+   zone-definition octets as the Verifier.
 
 5.  Security Considerations
 
